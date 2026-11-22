@@ -78,8 +78,12 @@ pub fn render(
         Some(delta_tracker) => delta_tracker.get_game_time_delta_partial_tick(false),
         None => 0.0,
     };
-    let progress = (effect.get_duration() as f32 - tick_delta)
-        / effect.status_effect_bars_get_max_duration() as f32;
+    let max_duration = effect.status_effect_bars_get_max_duration() as f32;
+    let progress = if max_duration > 0.0 {
+        (effect.get_duration() as f32 - tick_delta) / max_duration
+    } else {
+        0.0
+    };
     let middle_x = mth::lerp_int(progress, start_x, end_x);
 
     let mut start_y = layout_config.orthogonal_offset;
